@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek A — Digital Marketing &amp; Web</title>
+  <meta name="description" content="Portfolio of Abhishek A — Digital Marketer, Shopify Builder, Meta Ads Runner, and Web Developer based in Bengaluru." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Abhishek A — Digital Marketing &amp; Web" />
+  <meta property="og:description" content="Strategy. Content. Real Growth. Digital Marketing, Meta Ads, Shopify E-commerce &amp; Web Build and Deployment by Abhishek A." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./public/avatar.png" />
+
+  <!-- Favicon & Preload Avatar -->
+  <link rel="icon" type="image/png" href="./public/avatar.png" />
+  <link rel="preload" as="image" href="./public/avatar.png" />
+
+  <!-- Google Fonts: Bricolage Grotesque, Instrument Serif, Caveat, Mrs Saint Delafield, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
+
+  <!-- ES Module Import Map for Lazy-Loaded React Three Fiber + Drei -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.3.1",
+        "react-dom": "https://esm.sh/react-dom@18.3.1",
+        "react-dom/client": "https://esm.sh/react-dom@18.3.1/client",
+        "three": "https://esm.sh/three@0.168.0",
+        "@react-three/fiber": "https://esm.sh/@react-three/fiber@8.17.10?external=react,react-dom,three",
+        "@react-three/drei": "https://esm.sh/@react-three/drei@9.114.0?external=react,react-dom,three,@react-three/fiber"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Cursor (Desktop only; disabled on touch & reduced-motion) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="copyToast" role="status" aria-live="polite">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span>Copied!</span>
+  </div>
+
+  <!-- Floating WhatsApp Button (Bottom-Right) -->
+  <a
+    href="https://wa.me/918088824279?text=Hi%20Abhishek%2C%20I%20saw%20your%20portfolio"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    aria-label="Chat with Abhishek A on WhatsApp"
+  >
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+    </svg>
+  </a>
+
+  <!-- Sticky Blurred Cream Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-logo" aria-label="Abhishek A Home">
+        <span class="brand-text">Abhishek A</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#services" class="nav-link" data-section="services">Services</a>
+        <a href="#experience" class="nav-link" data-section="experience">Journey</a>
+        <a href="#projects" class="nav-link" data-section="projects">Work</a>
+        <a href="#skills" class="nav-link" data-section="skills">Toolkit</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cmd-hint-btn" id="openCmdBtn" type="button" aria-label="Open Command Palette">
+          <span>Ctrl K</span>
+        </button>
+        <a href="#contact" class="btn btn-sm btn-black">Let's Talk →</a>
+        <span class="nav-avail">
+          <span class="avail-dot" aria-hidden="true"></span>
+          Open to work · Bengaluru
+        </span>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#hero">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#experience">Journey</a>
+      <a href="#projects">Work</a>
+      <a href="#skills">Toolkit</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container hero-grid">
+        <!-- Left Column -->
+        <div class="hero-left">
+          <div class="hero-pill-row reveal-up">
+            <span class="topic-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#D4FF1F" stroke="#0E0E0E" stroke-width="1.8" aria-hidden="true">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+              Digital Marketer · Shopify · Web
+            </span>
+            <span class="avail-pill-mobile">
+              <span class="avail-dot" aria-hidden="true"></span>
+              Open to work · Bengaluru
+            </span>
+          </div>
+
+          <h1 class="hero-title reveal-up" style="--delay: 0.06s">
+            Strategy.<br />
+            Content.<br />
+            Real
+            <span class="serif-highlight">
+              Growth.
+              <svg class="lime-swipe" viewBox="0 0 260 44" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4,28 C55,14 170,10 254,18 C225,31 120,38 8,36 Z" fill="#D4FF1F"/>
+              </svg>
+            </span>
+          </h1>
+
+          <p class="hero-intro reveal-up" style="--delay: 0.12s">
+            I'm <strong>Abhishek A</strong> — managing social media, Meta Ads, Shopify stores, and custom web deployment from Bengaluru to help brands grow and convert.
+          </p>
+
+          <!-- Buttons: Let's Grow Together, Download Resume, Round Play-Style See My Work -->
+          <div class="hero-ctas reveal-up" style="--delay: 0.18s">
+            <a href="#contact" class="btn btn-black">Let's Grow Together →</a>
+            <a href="./public/Abhishek_A_Resume.pdf" download="Abhishek_A_Resume.pdf" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Download Resume
+            </a>
+            <a href="#projects" class="play-work-btn" aria-label="See My Work">
+              <span class="play-circle" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6,4 20,12 6,20"></polygon>
+                </svg>
+              </span>
+              <span class="play-text">See<br />My Work</span>
+            </a>
+          </div>
+
+          <!-- Signature + View Resume + Social Row -->
+          <div class="hero-bottom-meta reveal-up" style="--delay: 0.24s">
+            <span class="signature-script">Abhishek A</span>
+            <div class="hero-social-wrap">
+              <a href="./public/Abhishek_A_Resume.pdf" target="_blank" rel="noopener noreferrer" class="view-resume-link">
+                View Resume ↗
+              </a>
+              <div class="social-row">
+                <a href="https://wa.me/918088824279?text=Hi%20Abhishek%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="WhatsApp">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                </a>
+                <a href="https://www.linkedin.com/in/abhishekatholi/" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="LinkedIn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+                <a href="https://github.com/AbhishekAtholi" target="_blank" rel="noopener noreferrer" class="social-circle" aria-label="GitHub">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                  </svg>
+                </a>
+                <a href="mailto:abhishekatholi42@gmail.com" class="social-circle" aria-label="Email">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: 3D Parallax Circular Sticker Avatar + Handwritten Annotations -->
+        <div class="hero-right reveal-up" style="--delay: 0.14s">
+          <div class="avatar-stage" id="avatarStage">
+            <!-- Handwritten Note + Arrow Top-Left -->
+            <div class="hand-note note-top-left" aria-hidden="true">
+              <span>ideas → ads<br />traffic → results</span>
+              <svg width="54" height="36" viewBox="0 0 54 36" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round">
+                <path d="M6,4 C14,22 28,28 46,28"/>
+                <path d="M39,22 L47,28 L39,33"/>
+              </svg>
+            </div>
+
+            <!-- Handwritten Note + Smiley Top-Right -->
+            <div class="hand-note note-top-right" aria-hidden="true">
+              <span>Same Goals.<br />Bigger Plans.</span>
+              <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#0E0E0E" stroke-width="1.8" stroke-linecap="round">
+                <circle cx="9" cy="9" r="1.2" fill="#0E0E0E"/>
+                <circle cx="17" cy="9" r="1.2" fill="#0E0E0E"/>
+                <path d="M6,15 C9,20 17,20 20,15"/>
+              </svg>
+            </div>
+
+            <!-- Parallax Layer 1: Lime Organic Blob -->
+            <svg class="avatar-blob parallax-layer" data-depth="18" viewBox="0 0 420 420" aria-hidden="true">
+              <path d="M342,96 C394,142 402,232 364,298 C326,364 236,396 156,374 C76,352 24,274 34,196 C44,118 112,48 188,40 C264,32 290,50 342,96 Z" fill="#D4FF1F"/>
+            </svg>
+
+            <!-- Parallax Layer 2: Lime Offset Ring -->
+            <div class="avatar-offset-ring parallax-layer" data-depth="26" aria-hidden="true"></div>
+
+            <!-- Parallax Layer 3: Main Avatar Circular Sticker -->
+            <button class="avatar-sticker parallax-layer" id="avatarSticker" data-depth="34" type="button" aria-label="Abhishek A illustrated avatar — click to bounce">
+              <img src="./public/avatar.png" alt="Abhishek A illustrated avatar" class="avatar-img" />
+            </button>
+
+            <!-- Parallax Layer 4: Floating Lime Lightning Bolts & Sticker Notes -->
+            <svg class="bolt bolt-1 parallax-layer" data-depth="48" width="32" height="32" viewBox="0 0 24 24" fill="#D4FF1F" stroke="#0E0E0E" stroke-width="1.6" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <svg class="bolt bolt-2 parallax-layer" data-depth="44" width="26" height="26" viewBox="0 0 24 24" fill="#D4FF1F" stroke="#0E0E0E" stroke-width="1.6" aria-hidden="true">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+
+            <div class="mini-sticker sticker-meta parallax-layer" data-depth="42">Meta Ads</div>
+            <div class="mini-sticker sticker-shopify parallax-layer" data-depth="40">Shopify</div>
+
+            <!-- Tilted Paper Sticker -->
+            <div class="paper-sticker parallax-layer" data-depth="30" aria-hidden="true">
+              <span>Marketing today.<br />Opportunities tomorrow.</span>
+              <svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="#0E0E0E" stroke-width="1.6" stroke-linecap="round">
+                <path d="M2,12 L19,4 M13,2 L20,4 L17,10"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES STRIP (Rounded Glass Card, 4 Columns, Line Icons) -->
+      <div class="container services-wrap reveal-up" id="services">
+        <div class="services-strip glass-card">
+          <div class="service-item">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6">
+                <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="#0E0E0E"></circle>
+              </svg>
+            </div>
+            <h3>Social Media</h3>
+            <p>Strategy, short-form reels &amp; community growth across channels.</p>
+          </div>
+
+          <div class="service-item">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6">
+                <path d="M3 11l18-5v12L3 14v-3z"></path>
+                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+              </svg>
+            </div>
+            <h3>Meta Ads</h3>
+            <p>Targeted Instagram &amp; Facebook campaigns built for real conversion.</p>
+          </div>
+
+          <div class="service-item">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+            </div>
+            <h3>Shopify E-commerce</h3>
+            <p>Storefront setup, product catalogs, Zoho CRM &amp; order workflows.</p>
+          </div>
+
+          <div class="service-item">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="1.6">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Web Build &amp; Deploy</h3>
+            <p>Custom HTML, CSS, JS &amp; React websites shipped live on custom domains.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Smooth Skills Marquee -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Digital Marketing</span><span class="dot">✦</span>
+          <span>Meta Ads</span><span class="dot">✦</span>
+          <span>Shopify E-commerce</span><span class="dot">✦</span>
+          <span>Retention Analytics</span><span class="dot">✦</span>
+          <span>React &amp; Web Deployment</span><span class="dot">✦</span>
+          <span>AI Content Workflows</span><span class="dot">✦</span>
+          <span>Zoho CRM</span><span class="dot">✦</span>
+          <span>Tableau &amp; Excel</span><span class="dot">✦</span>
+          <span>Digital Marketing</span><span class="dot">✦</span>
+          <span>Meta Ads</span><span class="dot">✦</span>
+          <span>Shopify E-commerce</span><span class="dot">✦</span>
+          <span>Retention Analytics</span><span class="dot">✦</span>
+          <span>React &amp; Web Deployment</span><span class="dot">✦</span>
+          <span>AI Content Workflows</span><span class="dot">✦</span>
+          <span>Zoho CRM</span><span class="dot">✦</span>
+          <span>Tableau &amp; Excel</span><span class="dot">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME + HONEST STATS -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">About Me</span>
+          <h2 class="section-title">
+            Turning ideas into
+            <span class="serif-highlight">
+              action.
+              <svg class="lime-swipe" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4,24 C45,12 140,10 194,17 C175,30 95,35 6,32 Z" fill="#D4FF1F"/>
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-avatar-card glass-card reveal-up">
+            <div class="about-avatar-wrap">
+              <img src="./public/avatar.png" alt="Abhishek A illustrated avatar" class="about-avatar-img" />
+            </div>
+            <div class="ideas-callout">
+              <span class="ideas-script">Ideas that perform.</span>
+            </div>
+          </div>
+
+          <div class="about-story-card glass-card reveal-up" style="--delay: 0.1s">
+            <p class="about-lead">
+              I'm <strong>Abhishek A</strong>, an engineering student and Digital Marketing &amp; E-commerce specialist based in Bengaluru. I like connecting creative content, retention analytics, and clean web code.
+            </p>
+            <p class="about-body">
+              Currently a Digital Marketing Intern at AI Samrat Private Limited, I manage social media channels end-to-end and use AI tools to speed up video and design workflows. Previously, I ran Shopify operations and retention analytics at Swarna Raisins—and I also build and deploy websites from scratch.
+            </p>
+
+            <div class="fact-cards">
+              <div class="fact-card">
+                <span class="fact-label">City</span>
+                <strong>Bengaluru</strong>
+              </div>
+              <div class="fact-card">
+                <span class="fact-label">Degree</span>
+                <strong>B.E. MVJ 2027</strong>
+              </div>
+              <div class="fact-card">
+                <span class="fact-label">Languages</span>
+                <strong>5 Spoken</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honest Stats Row -->
+        <div class="honest-stats reveal-up">
+          <div class="hstat">
+            <strong>2</strong>
+            <span>Internships Completed &amp; Active</span>
+          </div>
+          <div class="hstat">
+            <strong>5</strong>
+            <span>Languages (EN, ML, KN, HI, TA)</span>
+          </div>
+          <div class="hstat">
+            <strong>1</strong>
+            <span>Shopify Store Managed End-to-End</span>
+          </div>
+          <div class="hstat">
+            <strong>2027</strong>
+            <span>B.E. Graduate · MVJ College</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY JOURNEY -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">My Journey</span>
+          <h2 class="section-title">
+            Where I've
+            <span class="serif-highlight">
+              worked.
+              <svg class="lime-swipe" viewBox="0 0 210 40" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4,24 C50,12 145,10 204,17 C180,30 95,35 6,32 Z" fill="#D4FF1F"/>
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal-up">
+            <div class="timeline-dot active" aria-hidden="true"></div>
+            <article class="timeline-card glass-card">
+              <div class="exp-head">
+                <div>
+                  <span class="date-badge live">Oct 2026 – Present</span>
+                  <h3>Digital Marketing Intern</h3>
+                  <p class="exp-company">AI Samrat Private Limited · Bengaluru</p>
+                </div>
+              </div>
+              <ul class="exp-list">
+                <li>Manage all social media channels end-to-end, planning, creating, and publishing content to grow brand visibility and engagement.</li>
+                <li>Produce video edits and creatives for social platforms, optimizing content for reach and audience retention.</li>
+                <li>Use AI tools (ChatGPT, Claude, Gemini, Perplexity) to speed up content creation, video, and design workflows.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Social Media</span>
+                <span class="tag">Video Editing</span>
+                <span class="tag">AI Workflows</span>
+                <span class="tag">Content Strategy</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="timeline-item reveal-up" style="--delay: 0.1s">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <article class="timeline-card glass-card">
+              <div class="exp-head">
+                <div>
+                  <span class="date-badge">Jan 2026 – Mar 2026</span>
+                  <h3>Retention Strategy &amp; Growth Analytics Intern</h3>
+                  <p class="exp-company">Swarna Raisins</p>
+                </div>
+              </div>
+              <ul class="exp-list">
+                <li>Managed the Shopify store end-to-end: theme customization, product listings, and Zoho-linked inventory and order workflows.</li>
+                <li>Analyzed customer retention and growth metrics to guide storefront and marketing decisions.</li>
+                <li>Aligned listings with campaign activity and standardized cross-team workflows, reducing manual effort.</li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Shopify Admin</span>
+                <span class="tag">Retention Analytics</span>
+                <span class="tag">Zoho CRM</span>
+                <span class="tag">Growth Ops</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT I'VE BUILT: 3D LAPTOP ON ROCK + 3 CASE STUDY CARDS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">What I've Built</span>
+          <h2 class="section-title">
+            Selected
+            <span class="serif-highlight">
+              work.
+              <svg class="lime-swipe" viewBox="0 0 180 40" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4,24 C45,12 125,10 174,17 C155,30 85,35 6,32 Z" fill="#D4FF1F"/>
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <!-- 3D Laptop on Low-Poly Rock Showcase -->
+        <div class="laptop-showcase glass-card reveal-up" id="laptopShowcase">
+          <div class="laptop-notes" aria-hidden="true">
+            <span class="hand-note-inline">Brands · Ideas · People · Impact</span>
+            <span class="hand-note-sub">Strategy · Creativity · Conversions</span>
+          </div>
+
+          <div class="laptop-mount" id="laptop3dMount">
+            <!-- Static SVG Fallback (shown on mobile, reduced-motion, or WebGL unavailable) -->
+            <svg class="laptop-fallback-svg" id="laptopFallbackSvg" viewBox="0 0 540 310" aria-label="Laptop on rock displaying Good marketing builds real opportunities.">
+              <!-- Low-poly rock -->
+              <polygon points="80,265 145,222 255,214 385,220 462,258 435,294 115,296" fill="#7c776e" stroke="#0E0E0E" stroke-width="2.5"/>
+              <polygon points="145,222 255,214 230,262 125,268" fill="#9a9489"/>
+              <polygon points="255,214 385,220 412,264 230,262" fill="#635e56"/>
+              <!-- Laptop base -->
+              <polygon points="135,228 405,228 432,248 110,248" fill="#1e1e1e" stroke="#0E0E0E" stroke-width="2.5"/>
+              <rect x="235" y="234" width="70" height="8" rx="3" fill="#3a3a3a"/>
+              <!-- Laptop screen -->
+              <rect x="148" y="42" width="244" height="186" rx="12" fill="#0E0E0E" stroke="#2d2d2d" stroke-width="4"/>
+              <rect x="160" y="54" width="220" height="162" rx="6" fill="#131413"/>
+              <!-- Screen Text -->
+              <text x="176" y="92" fill="#F2EFE8" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18">GOOD</text>
+              <text x="176" y="114" fill="#F2EFE8" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18">MARKETING</text>
+              <text x="176" y="136" fill="#F2EFE8" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18">BUILDS REAL</text>
+              <text x="176" y="158" fill="#D4FF1F" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="18">OPPORTUNITIES.</text>
+              <circle cx="342" cy="186" r="18" fill="none" stroke="#D4FF1F" stroke-width="1.5"/>
+              <ellipse cx="342" cy="186" rx="9" ry="18" fill="none" stroke="#D4FF1F" stroke-width="1.2"/>
+              <line x1="324" y1="186" x2="360" y2="186" stroke="#D4FF1F" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3 Case-Study Cards -->
+        <div class="projects-grid">
+          <article class="project-card glass-card tilt-card reveal-up">
+            <div class="card-sticker">E-commerce</div>
+            <h3>Shopify E-commerce &amp; Dropshipping</h3>
+            <div class="case-flow">
+              <p><strong>Problem:</strong> Needed a validated storefront &amp; product catalog from zero.</p>
+              <p><strong>What I did:</strong> Researched winning items, built Shopify listings &amp; order ops.</p>
+              <p><strong>Result:</strong> Complete operational dropshipping store ready for Meta Ads.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Shopify</span>
+              <span class="tag">Catalog Ops</span>
+              <span class="tag">3–4 months</span>
+            </div>
+            <button class="case-btn" type="button" data-case="shopify">View case study →</button>
+          </article>
+
+          <article class="project-card glass-card tilt-card reveal-up" style="--delay: 0.1s">
+            <div class="card-sticker">Web &amp; Deploy</div>
+            <h3>Custom Website Design, Build &amp; Deployment</h3>
+            <div class="case-flow">
+              <p><strong>Problem:</strong> Off-the-shelf templates lacked speed, personality &amp; conversion flow.</p>
+              <p><strong>What I did:</strong> Built responsive sites in HTML, CSS, JS &amp; React and deployed live.</p>
+              <p><strong>Result:</strong> Fast, custom-coded websites live with hosting &amp; domain setup.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag">HTML/CSS/JS</span>
+              <span class="tag">React.js</span>
+              <span class="tag">Deployment</span>
+            </div>
+            <button class="case-btn" type="button" data-case="webdeploy">View case study →</button>
+          </article>
+
+          <article class="project-card glass-card tilt-card reveal-up" style="--delay: 0.2s">
+            <div class="card-sticker">AI &amp; Analytics</div>
+            <h3>AI-Powered Content &amp; Retention System</h3>
+            <div class="case-flow">
+              <p><strong>Problem:</strong> Manual creative production slowed campaign turnaround.</p>
+              <p><strong>What I did:</strong> Combined AI video/image workflows with Tableau &amp; Sheets tracking.</p>
+              <p><strong>Result:</strong> Faster publishing cadence guided by audience retention data.</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag">AI Content</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">Google Sheets</span>
+            </div>
+            <button class="case-btn" type="button" data-case="ai">View case study →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MY TOOLKIT -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-tag">My Toolkit</span>
+          <h2 class="section-title">
+            Skills &amp;
+            <span class="serif-highlight">
+              tools.
+              <svg class="lime-swipe" viewBox="0 0 160 40" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M4,24 C40,12 115,10 154,17 C135,30 75,35 6,32 Z" fill="#D4FF1F"/>
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <div class="skills-bento">
+          <div class="skill-card glass-card reveal-up">
+            <h3>Digital Marketing</h3>
+            <div class="tag-row">
+              <span class="chip">Social Media Management</span>
+              <span class="chip">Instagram &amp; Facebook</span>
+              <span class="chip">Meta Ads</span>
+              <span class="chip">Campaign Management</span>
+              <span class="chip">Content Strategy</span>
+              <span class="chip">Keyword Research</span>
+              <span class="chip">Competitor Analysis</span>
+              <span class="chip">Performance Monitoring</span>
+            </div>
+          </div>
+
+          <div class="skill-card glass-card reveal-up" style="--delay: 0.08s">
+            <h3>Content &amp; AI</h3>
+            <div class="tag-row">
+              <span class="chip">Video Editing</span>
+              <span class="chip">Short-Form Content</span>
+              <span class="chip">AI Content Creation</span>
+              <span class="chip">AI Video &amp; Image</span>
+              <span class="chip">Prompt Engineering</span>
+              <span class="chip">ChatGPT</span>
+              <span class="chip">Claude</span>
+              <span class="chip">Gemini</span>
+              <span class="chip">Perplexity</span>
+            </div>
+          </div>
+
+          <div class="skill-card glass-card reveal-up" style="--delay: 0.14s">
+            <h3>E-commerce</h3>
+            <div class="tag-row">
+              <span class="chip">Shopify</span>
+              <span class="chip">Shopify Admin</span>
+              <span class="chip">Product Listing &amp; Catalog</span>
+              <span class="chip">Inventory &amp; Order Ops</span>
+              <span class="chip">Dropshipping</span>
+              <span class="chip">Marketplace Ops (Meesho)</span>
+            </div>
+          </div>
+
+          <div class="skill-card glass-card reveal-up" style="--delay: 0.2s">
+            <h3>Analytics &amp; Tools</h3>
+            <div class="tag-row">
+              <span class="chip">Google Sheets</span>
+              <span class="chip">Excel</span>
+              <span class="chip">Tableau</span>
+              <span class="chip">Data Visualization</span>
+              <span class="chip">Zoho CRM</span>
+              <span class="chip">Google Workspace</span>
+              <span class="chip">Notion</span>
+            </div>
+          </div>
+
+          <div class="skill-card skill-card-wide glass-card reveal-up" style="--delay: 0.26s">
+            <h3>Web Development &amp; Deployment</h3>
+            <div class="tag-row">
+              <span class="chip">HTML5</span>
+              <span class="chip">CSS3</span>
+              <span class="chip">JavaScript</span>
+              <span class="chip">React.js</span>
+              <span class="chip">SQL</span>
+              <span class="chip">Responsive Web Design</span>
+              <span class="chip">Website Hosting &amp; Deployment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT: BLACK ROUNDED-3XL CARD -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-black-card reveal-up">
+          <div class="contact-left">
+            <span class="contact-kicker">Turn your goals into growth.</span>
+            <h2 class="contact-heading">
+              Let's create something <span class="serif-lime">great.</span>
+            </h2>
+            <p class="contact-desc">
+              Open to Digital Marketing Executive, Performance Marketing, Social Media, and Web / E-commerce opportunities.
+            </p>
+
+            <div class="contact-cta-row">
+              <a href="mailto:abhishekatholi42@gmail.com" class="brush-lime-btn">
+                <span>Let's Create Something Great</span>
+                <span>→</span>
+              </a>
+              <button class="btn-dark-outline" id="copyEmailBtn" type="button">Copy Email</button>
+              <a href="./public/Abhishek_A_Resume.pdf" download="Abhishek_A_Resume.pdf" class="btn-dark-outline">Download Resume</a>
+              <a href="./public/Abhishek_A_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn-dark-outline">View Resume ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-right">
+            <div class="contact-meta-item">
+              <span>Email</span>
+              <a href="mailto:abhishekatholi42@gmail.com">abhishekatholi42@gmail.com</a>
+            </div>
+            <div class="contact-meta-item">
+              <span>Phone</span>
+              <a href="tel:+918088824279">+91 8088824279</a>
+            </div>
+            <div class="contact-meta-item">
+              <span>Location</span>
+              <strong>Bengaluru, Karnataka</strong>
+            </div>
+
+            <div class="contact-socials">
+              <a href="https://wa.me/918088824279?text=Hi%20Abhishek%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer" class="dark-social-btn" aria-label="WhatsApp">WhatsApp</a>
+              <a href="https://www.linkedin.com/in/abhishekatholi/" target="_blank" rel="noopener noreferrer" class="dark-social-btn" aria-label="LinkedIn">LinkedIn</a>
+              <a href="https://github.com/AbhishekAtholi" target="_blank" rel="noopener noreferrer" class="dark-social-btn" aria-label="GitHub">GitHub</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="signature-script footer-sig">Abhishek A</span>
+        <span>© 2026 Abhishek A</span>
+      </div>
+      <div class="footer-socials">
+        <a href="https://wa.me/918088824279?text=Hi%20Abhishek%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/abhishekatholi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a>
+        <a href="https://github.com/AbhishekAtholi" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub</a>
+        <a href="mailto:abhishekatholi42@gmail.com" aria-label="Email">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <span class="section-tag" id="caseModalKicker">Case Study</span>
+        <button class="modal-close" id="closeCaseModal" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <h3 class="modal-title" id="caseModalTitle">Case Study</h3>
+      <div class="modal-body" id="caseModalBody"></div>
+      <div class="modal-actions">
+        <a href="#contact" class="btn btn-black" id="modalContactBtn">Let's Grow Together →</a>
+        <a href="https://github.com/AbhishekAtholi" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Ctrl/Cmd + K) -->
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Command Palette" hidden>
+    <div class="cmd-card">
+      <div class="cmd-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0E0E0E" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="cmdInput" placeholder="Jump to section or action (Resume, WhatsApp, Work)..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+  <script type="module" src="laptop3d.js"></script>
+</body>
+</html>
