@@ -10,13 +10,11 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeaderScroll();
   initActiveSectionNav();
   initMobileMenu();
-  initCustomCursor();
   initHeroAvatar3D();
   initScrollReveal();
   initTiltCards();
   initCopyToast();
   initCaseStudyModal();
-  initCommandPalette();
 });
 
 /* 1. Sticky Navbar */
@@ -67,41 +65,7 @@ function initMobileMenu() {
   });
 }
 
-/* 4. Custom Cursor (Desktop Only) */
-function initCustomCursor() {
-  if (prefersReducedMotion || isTouch) return;
-  const dot = document.getElementById("cursorDot");
-  const ring = document.getElementById("cursorRing");
-  if (!dot || !ring) return;
-
-  let mx = window.innerWidth / 2;
-  let my = window.innerHeight / 2;
-  let rx = mx;
-  let ry = my;
-
-  window.addEventListener("mousemove", (e) => {
-    mx = e.clientX;
-    my = e.clientY;
-    dot.style.left = `${mx}px`;
-    dot.style.top = `${my}px`;
-  });
-
-  function loop() {
-    rx += (mx - rx) * 0.18;
-    ry += (my - ry) * 0.18;
-    ring.style.left = `${rx}px`;
-    ring.style.top = `${ry}px`;
-    requestAnimationFrame(loop);
-  }
-  loop();
-
-  document.querySelectorAll("a, button").forEach((el) => {
-    el.addEventListener("mouseenter", () => ring.classList.add("active"));
-    el.addEventListener("mouseleave", () => ring.classList.remove("active"));
-  });
-}
-
-/* 5. Hero 3D Avatar Tilt (max 8deg) + Multi-Layer Parallax + Click Bounce */
+/* 4. Hero 3D Avatar Tilt (max 8deg) + Multi-Layer Parallax + Click Bounce */
 function initHeroAvatar3D() {
   const stage = document.getElementById("avatarStage");
   const sticker = document.getElementById("avatarSticker");
@@ -270,101 +234,5 @@ function initCaseStudyModal() {
   });
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !modal.hidden) closeModal();
-  });
-}
-
-/* 10. Command Palette (Ctrl/Cmd + K) */
-function initCommandPalette() {
-  const modal = document.getElementById("cmdModal");
-  const openBtn = document.getElementById("openCmdBtn");
-  const input = document.getElementById("cmdInput");
-  const list = document.getElementById("cmdList");
-  if (!modal || !input || !list) return;
-
-  const commands = [
-    { label: "Go to Home", tag: "Hero", run: () => { location.hash = "#hero"; } },
-    { label: "Go to About Me", tag: "Section", run: () => { location.hash = "#about"; } },
-    { label: "Go to Services", tag: "Section", run: () => { location.hash = "#services"; } },
-    { label: "Go to My Journey", tag: "Experience", run: () => { location.hash = "#experience"; } },
-    { label: "Go to What I've Built", tag: "Work", run: () => { location.hash = "#projects"; } },
-    { label: "Go to My Toolkit", tag: "Skills", run: () => { location.hash = "#skills"; } },
-    { label: "Go to Contact", tag: "Hire", run: () => { location.hash = "#contact"; } },
-    { label: "Download Resume (PDF)", tag: "Action", run: () => {
-      const a = document.createElement("a");
-      a.href = "./public/Abhishek_A_Resume.pdf";
-      a.download = "Abhishek_A_Resume.pdf";
-      a.click();
-    }},
-    { label: "View Resume (PDF)", tag: "New Tab", run: () => window.open("./public/Abhishek_A_Resume.pdf", "_blank", "noopener,noreferrer") },
-    { label: "Message on WhatsApp", tag: "External", run: () => window.open("https://wa.me/918088824279?text=Hi%20Abhishek%2C%20I%20saw%20your%20portfolio", "_blank", "noopener,noreferrer") },
-    { label: "Email Abhishek A", tag: "Mailto", run: () => { location.href = "mailto:abhishekatholi42@gmail.com"; } },
-    { label: "Copy Email Address", tag: "Clipboard", run: triggerCopyEmail },
-    { label: "Open LinkedIn", tag: "External", run: () => window.open("https://www.linkedin.com/in/abhishekatholi/", "_blank", "noopener,noreferrer") },
-    { label: "Open GitHub", tag: "External", run: () => window.open("https://github.com/AbhishekAtholi", "_blank", "noopener,noreferrer") },
-  ];
-
-  let filtered = [...commands];
-  let selectedIdx = 0;
-
-  function render() {
-    list.innerHTML = filtered
-      .map((cmd, i) => `<li class="cmd-item ${i === selectedIdx ? "selected" : ""}" data-idx="${i}"><span>${cmd.label}</span><span>${cmd.tag}</span></li>`)
-      .join("");
-    list.querySelectorAll(".cmd-item").forEach((el) => {
-      el.addEventListener("click", () => {
-        const idx = parseInt(el.getAttribute("data-idx"), 10);
-        close();
-        filtered[idx]?.run();
-      });
-    });
-  }
-
-  function open() {
-    modal.hidden = false;
-    input.value = "";
-    filtered = [...commands];
-    selectedIdx = 0;
-    render();
-    setTimeout(() => input.focus(), 20);
-  }
-
-  function close() {
-    modal.hidden = true;
-  }
-
-  openBtn?.addEventListener("click", open);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) close();
-  });
-
-  input.addEventListener("input", () => {
-    const q = input.value.trim().toLowerCase();
-    filtered = commands.filter((c) => c.label.toLowerCase().includes(q) || c.tag.toLowerCase().includes(q));
-    selectedIdx = 0;
-    render();
-  });
-
-  window.addEventListener("keydown", (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-      e.preventDefault();
-      modal.hidden ? open() : close();
-      return;
-    }
-    if (modal.hidden) return;
-    if (e.key === "Escape") close();
-    else if (e.key === "ArrowDown") {
-      e.preventDefault();
-      selectedIdx = (selectedIdx + 1) % Math.max(filtered.length, 1);
-      render();
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      selectedIdx = (selectedIdx - 1 + Math.max(filtered.length, 1)) % Math.max(filtered.length, 1);
-      render();
-    } else if (e.key === "Enter" && filtered[selectedIdx]) {
-      e.preventDefault();
-      const action = filtered[selectedIdx].run;
-      close();
-      action();
-    }
   });
 }
